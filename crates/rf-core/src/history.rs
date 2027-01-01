@@ -61,6 +61,12 @@ impl Location {
             "::{645ff040-5081-101b-9f08-00aa002f954e}" | "shell:recyclebinfolder" | "shell:::{645ff040-5081-101b-9f08-00aa002f954e}" => {
                 Some(Location::RecycleBin)
             }
+            "::{e88865ea-0e1c-4e20-9aa6-edcd0212c87c}"
+            | "shell:gallery"
+            | "shell:::{e88865ea-0e1c-4e20-9aa6-edcd0212c87c}" => Some(Self::Shell {
+                parsing: "::{E88865EA-0E1C-4E20-9AA6-EDCD0212C87C}".into(),
+                name: "Galeri".into(),
+            }),
             // (HyperDownload's page, as a saved session names it)
             "rustyfiles:downloads" => Some(Location::Downloads),
             // (the Settings page, as a saved session names it)
@@ -488,6 +494,13 @@ mod tests {
         assert_eq!(Location::from_shell_name("\"::{645FF040-5081-101B-9F08-00AA002F954E}\""), Some(Location::RecycleBin));
         assert_eq!(Location::from_shell_name("shell:RecycleBinFolder"), Some(Location::RecycleBin));
         assert_eq!(Location::from_shell_name("shell:MyComputerFolder"), Some(Location::this_pc()));
+        let gallery = Location::Shell {
+            parsing: "::{E88865EA-0E1C-4E20-9AA6-EDCD0212C87C}".into(),
+            name: "Galeri".into(),
+        };
+        assert_eq!(Location::from_shell_name("::{E88865EA-0E1C-4E20-9AA6-EDCD0212C87C}"), Some(gallery.clone()));
+        assert_eq!(Location::from_shell_name("shell:Gallery"), Some(gallery.clone()));
+        assert_eq!(Location::from_shell_name("shell:::{E88865EA-0E1C-4E20-9AA6-EDCD0212C87C}"), Some(gallery));
         assert_eq!(Location::from_shell_name("::{679F85CB-0220-4080-B29B-5540CC05AAB6}"), Some(Location::Home));
         // Control Panel etc. stay with Explorer
         assert_eq!(Location::from_shell_name("::{26EE0668-A00A-44D7-9371-BEB064C98683}"), None);
